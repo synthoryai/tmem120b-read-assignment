@@ -1,0 +1,184 @@
+{
+  "assignment": {
+    "effects": {
+      "multimapping": {
+        "ci_high": 0.9095561203517857,
+        "ci_low": 0.5544155209691009,
+        "higher": 38,
+        "higher_to_lower": 0,
+        "lower": 9,
+        "lower_to_higher": 0,
+        "median": 0.683301211733149,
+        "tied": 0
+      },
+      "overlap": {
+        "ci_high": -0.7960023684850741,
+        "ci_low": -1.3523873097275843,
+        "higher": 8,
+        "higher_to_lower": 30,
+        "lower": 39,
+        "lower_to_higher": 0,
+        "median": -1.0532245839481806,
+        "tied": 0
+      },
+      "strict": {
+        "ci_high": 0.9095561203517857,
+        "ci_low": 0.5486927394913743,
+        "higher": 38,
+        "higher_to_lower": 0,
+        "lower": 9,
+        "lower_to_higher": 0,
+        "median": 0.6792570113108871,
+        "tied": 0
+      }
+    },
+    "frozen_pairs": 47,
+    "historical_size_reversal": false,
+    "interval_supported_primary_reversal": false,
+    "primary_point_reversal": false,
+    "primary_shift_within_technical_margin": true,
+    "shifts": {
+      "multimapping": {
+        "adjacent": {
+          "ci_high": 0.008968316094609907,
+          "ci_low": 0.0,
+          "median": 0.0
+        },
+        "paired": {
+          "ci_high": 0.005058987488944844,
+          "ci_low": 0.0,
+          "median": 0.0
+        },
+        "tumor": {
+          "ci_high": 0.006762344458580927,
+          "ci_low": 0.0028322402623839338,
+          "median": 0.005214299354793006
+        }
+      },
+      "overlap": {
+        "adjacent": {
+          "ci_high": 3.0290531260141518,
+          "ci_low": 2.4480844066719984,
+          "median": 2.702315682067589
+        },
+        "paired": {
+          "ci_high": -1.071431593417203,
+          "ci_low": -2.113723477667659,
+          "median": -1.7842780624639696
+        },
+        "tumor": {
+          "ci_high": 1.019882012350457,
+          "ci_low": 0.6583447581789388,
+          "median": 0.7974202415195348
+        }
+      }
+    },
+    "strict_positive_libraries": 94,
+    "target_gene": "ENSG00000188735.13",
+    "verdict": "Inconclusive"
+  },
+  "deposits": {
+    "both_higher": 8,
+    "both_lower": 8,
+    "higher_submitted": 39,
+    "lower_counts": 39,
+    "median_counts": -0.8848473071221292,
+    "median_submitted": 0.5131809655333668,
+    "ncbi_columns": 95,
+    "pairs": 47,
+    "reverse_flip": 0,
+    "series_pairs": 72,
+    "sign_changes": 31,
+    "unpaired_columns": 1
+  },
+  "scaling": {
+    "aligned_minus_cpm": {
+      "ci_high": -0.03277825843726223,
+      "ci_low": -0.08955926892979171,
+      "median": -0.06932396434760335
+    },
+    "effects": {
+      "aligned_reads": {
+        "ci_high": -0.7825334549603546,
+        "ci_low": -1.3115086372855398,
+        "higher": 8,
+        "higher_to_lower": 0,
+        "historical_size_reversal": false,
+        "interval_supported_reversal": false,
+        "lower": 39,
+        "lower_to_higher": 0,
+        "median": -0.9903907830825514,
+        "point_reversal": false,
+        "tied": 0
+      },
+      "cpm": {
+        "ci_high": -0.7497551965230924,
+        "ci_low": -1.2262727319658584,
+        "higher": 8,
+        "higher_to_lower": 0,
+        "historical_size_reversal": false,
+        "interval_supported_reversal": false,
+        "lower": 39,
+        "lower_to_higher": 0,
+        "median": -0.8848473071221292,
+        "point_reversal": false,
+        "tied": 0
+      },
+      "fixed_denominator": {
+        "ci_high": -0.2879552289360996,
+        "ci_low": -0.9866293730737636,
+        "higher": 13,
+        "higher_to_lower": 0,
+        "historical_size_reversal": false,
+        "interval_supported_reversal": false,
+        "lower": 34,
+        "lower_to_higher": 5,
+        "median": -0.7587817944816315,
+        "point_reversal": false,
+        "tied": 0
+      },
+      "median_of_ratios": {
+        "ci_high": -1.0751960549652972,
+        "ci_low": -1.6526649934665016,
+        "higher": 8,
+        "higher_to_lower": 1,
+        "historical_size_reversal": false,
+        "interval_supported_reversal": false,
+        "lower": 39,
+        "lower_to_higher": 1,
+        "median": -1.27247060654941,
+        "point_reversal": false,
+        "tied": 0
+      },
+      "upper_quartile": {
+        "ci_high": -1.0881844952585054,
+        "ci_low": -1.8360836028192429,
+        "higher": 7,
+        "higher_to_lower": 2,
+        "historical_size_reversal": false,
+        "interval_supported_reversal": false,
+        "lower": 40,
+        "lower_to_higher": 1,
+        "median": -1.459592481504448,
+        "point_reversal": false,
+        "tied": 0
+      }
+    },
+    "gene_id": "144404",
+    "median_ratio_rows": 15147,
+    "pairs": 47,
+    "positive_tmem120b_samples": 94,
+    "rows": 39376,
+    "samples": 94,
+    "upper_quartile_rows": 37414
+  },
+  "switches": {
+    "both": 28,
+    "historical_only": 3,
+    "multimapping_changes": 0,
+    "neither": 14,
+    "overlap_matches_ncbi": 47,
+    "reconstructed_only": 2,
+    "strict_matches_submitted": 42
+  }
+}
