@@ -1,6 +1,6 @@
-# When read assignment reverses the TMEM120B result
+# Two ways to assign ambiguous RNA reads give different TMEM120B results
 
-One counting choice reversed the median tumor contrast in the same samples.
+The primary multimapping test changed no signs in 47 tumor–adjacent pairs and was inconclusive. Splitting reads across overlapping genes reversed the median contrast in a sensitivity analysis.
 
 [Interactive article](https://synthoryai.github.io/tmem120b-read-assignment/) · [Methods and decisions](METHODS.md) · [Full verification runs](https://github.com/synthoryai/tmem120b-read-assignment/actions/workflows/verify.yml) · [CSV](docs/estimates.csv) · [JSON](docs/evidence.json)
 
@@ -10,7 +10,7 @@ We compared submitter values labeled FPKM with counts per million (CPM) calculat
 
 In 47 of 72 colorectal pairs shared across deposits, strict counting gave +0.679 log₂ units. The primary fractional multimapping comparison gave +0.683 and changed no signs. A prespecified sensitivity that split reads across overlapping genes gave −1.053 and reversed 30 of 47 pairs.
 
-Overlap assignment was sufficient in the reconstruction. Which pipeline the original submitter used remains uncertain. The paper, sample record and supplied labels differ. A separate single-pair trace suggested an overlap with opposite-strand RHOF. This observation remains outside the public calculation. The primary upward-reversal test was inconclusive.
+The overlap rule was sufficient to reverse the median in this reconstruction. The original pipeline remains unknown because the paper, sample record and supplied labels differ. A separate trace in one pair implicated the opposite-strand gene RHOF. It cannot assign every ambiguous read to RHOF. The public verifier starts from retained counts for this step and excludes the single-pair trace.
 
 ## Reproduce
 

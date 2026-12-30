@@ -1,17 +1,17 @@
 {
   "repo": "tmem120b-read-assignment",
-  "title": "When read assignment reverses the TMEM120B result",
+  "title": "Two ways to assign ambiguous RNA reads give different TMEM120B results",
   "units": "47 paired donors · 94 libraries",
   "level": "Processed data and count-table reproduction",
   "source": "GSE156451, NCBI counts, published measurements and retained assignment counts",
   "scope": "The two deposited measurements and alternative scaling rules are checked from source. The assignment test starts from retained counts. The verifier does not realign reads, repeat the single-pair fragment trace or test new strand-aware cohorts.",
   "next": "Test whether strand-aware counting changes the result in independent colorectal cohorts and whether unique sequence supports the proposed transcript origin.",
   "field": "RNA sequencing · Colorectal cancer",
-  "lead": "One counting choice reversed the median tumor contrast in the same samples.",
+  "lead": "The primary multimapping test changed no signs in 47 tumor–adjacent pairs and was inconclusive. Splitting reads across overlapping genes reversed the median contrast in a sensitivity analysis.",
   "question": "Can a counting rule reverse a tumor–adjacent RNA difference in the same colorectal specimens?",
   "method": "We compared submitter values labeled FPKM with counts per million (CPM) calculated from NCBI counts for 47 of 72 paired donors in GSE156451. We then held alignments, gene models and sample scaling fixed while varying the treatment of ambiguous fragments.",
   "results": "In 47 of 72 colorectal pairs shared across deposits, strict counting gave +0.679 log₂ units. The primary fractional multimapping comparison gave +0.683 and changed no signs. A prespecified sensitivity that split reads across overlapping genes gave −1.053 and reversed 30 of 47 pairs.",
-  "limit": "Overlap assignment was sufficient in the reconstruction. Which pipeline the original submitter used remains uncertain. The paper, sample record and supplied labels differ. A separate single-pair trace suggested an overlap with opposite-strand RHOF. This observation remains outside the public calculation. The primary upward-reversal test was inconclusive.",
+  "limit": "The overlap rule was sufficient to reverse the median in this reconstruction. The original pipeline remains unknown because the paper, sample record and supplied labels differ. A separate trace in one pair implicated the opposite-strand gene RHOF. It cannot assign every ambiguous read to RHOF. The public verifier starts from retained counts for this step and excludes the single-pair trace.",
   "checks": "The historical medians were −0.885 for NCBI-derived CPM and +0.513 on the submitted scale. The 31 lower-to-higher switches between deposits and 30 higher-to-lower switches in the reconstruction shared 28 pairs. Three were historical only, two were reconstruction only and 14 appeared in neither set.",
   "refs": [
     [
@@ -62,13 +62,13 @@
           "assignment/effects/strict/ci_high"
         ],
         [
-          "Fractional multimapping",
+          "Multimapping · primary",
           "assignment/effects/multimapping/median",
           "assignment/effects/multimapping/ci_low",
           "assignment/effects/multimapping/ci_high"
         ],
         [
-          "Fractional overlap",
+          "Gene overlap · sensitivity",
           "assignment/effects/overlap/median",
           "assignment/effects/overlap/ci_low",
           "assignment/effects/overlap/ci_high"
@@ -77,8 +77,8 @@
     },
     {
       "tab": "Sign switches",
-      "title": "Which specimens changed sign?",
-      "caption": "Historical and reconstructed changes account for the same 47 paired donors. Each donor appears once.",
+      "title": "How many pairs changed sign?",
+      "caption": "The deposited measurements switched from lower to higher tumor RNA in 31 pairs. Strict versus overlap counting switched from higher to lower in 30. The categories below count each of the 47 pairs once.",
       "axis": "Pairs",
       "digits": 0,
       "rows": [

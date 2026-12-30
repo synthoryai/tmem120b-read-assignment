@@ -98,10 +98,12 @@ def export(data, folder, receipt=None):
     if receipt:
         commit=receipt["commit"]
         source=repo+"/tree/"+commit if commit!="unknown" else repo
+        revision = (f'<a href="{source}">{commit[:12]}</a>' if receipt["run"]
+                    else f'<code>{escape(commit[:12])}</code>')
         label=escape(receipt["execution"])+" · "+escape(receipt["system"])+" · Python "+escape(receipt["python"])
         run=f'<a href="{escape(receipt["run"])}">Exact execution</a>' if receipt["run"] else ""
         evidence=f"""<aside><b>✓ Computationally reproduced</b> · {receipt['matched_fields']} scalar fields matched
-        <p>{label} · <a href="{source}">{commit[:12]}</a> {'with local changes' if receipt['modified'] else ''} {run}</p>
+        <p>{label} · {revision} {'with local changes' if receipt['modified'] else ''} {run}</p>
         <a href="verification.json">Verification receipt</a> · <a href="{site}">Published article</a></aside>"""
         where="Recalculated report"
     else:
@@ -112,7 +114,13 @@ def export(data, folder, receipt=None):
     css=(ROOT/"article.css").read_text(encoding="utf8")
     js=(ROOT/"controls.js").read_text(encoding="utf8")
     page=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{get("title")} · Synthory</title><meta name="description" content="{get("lead")}"><style>{css}</style></head>
+<title>{get("title")} · Synthory</title><meta name="description" content="{get("lead")}">
+<meta property="og:title" content="{get("title")} · Synthory">
+<meta property="og:description" content="{get("lead")}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{get("title")} · Synthory">
+<meta name="twitter:description" content="{get("lead")}">
+<style>{css}</style></head>
 <body><header><nav><strong>Synthory</strong><span>Research / {where}</span><a href="{repo}">GitHub ↗</a></nav>
 <div class="hero"><small>{get("field")}</small><h1>{get("title")}</h1><p>{get("lead")}</p></div></header>
 <main>
